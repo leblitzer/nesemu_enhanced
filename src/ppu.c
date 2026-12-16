@@ -3,6 +3,7 @@
 #include "nes.h"
 
 PPU ppu;
+bool ppu_post_render;
 uint32_t framebuffer[SCREEN_W * SCREEN_H];
 
 static const uint32_t nes_palette[64] = {
@@ -350,6 +351,7 @@ void ppu_tick(void)
         if (pre && d == 339 && ppu.odd) ppu.dot = 340;
     }
 
+    if (sl == 240 && d == 0) ppu_post_render = true;
     if (sl == 241 && d == 1) {
         if (!ppu.nmi_suppress) ppu.status |= 0x80;
         ppu.nmi_suppress = false;

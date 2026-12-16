@@ -9,14 +9,17 @@ enum { FC = 1, FZ = 2, FI = 4, FD = 8, FB = 16, FU = 32, FV = 64, FN = 128 };
 #ifndef PRE
 #define PRE 2
 #endif
+bool cpu_extra;
 static void tick_begin(void)
 {
     cpu.cycles++;
+    if (cpu_extra) return;
     for (int i = 0; i < PRE; i++) ppu_tick();
     apu_tick();
 }
 static void tick_end(void)
 {
+    if (cpu_extra) return;
     for (int i = PRE; i < 3; i++) ppu_tick();
 }
 static void tick(void) { tick_begin(); tick_end(); }

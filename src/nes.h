@@ -128,6 +128,9 @@ void bus_write(uint16_t addr, uint8_t v);
 void nes_power(void);
 void nes_reset(void);
 void nes_frame(void);
+extern int nes_overclock_cycles;   /* cycles CPU bonus par image (0 = exact) */
+extern bool cpu_extra;            /* vrai pendant les cycles bonus : PPU/APU figés */
+extern bool ppu_post_render;      /* passe à vrai en début de ligne 240 */
 bool nes_save_state(const char *path);
 bool nes_load_state(const char *path);
 

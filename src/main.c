@@ -64,7 +64,8 @@ static void usage(const char *p)
         "usage : %s [options] jeu.nes\n"
         "  -s N   échelle de la fenêtre (1-8, défaut 3)\n"
         "  -f     plein écran\n"
-        "  -m     sans son\n", p);
+        "  -m     sans son\n"
+        "  -o N   overclock CPU : +N %% de temps de calcul par image (défaut 0)\n", p);
 }
 
 int main(int argc, char **argv)
@@ -76,6 +77,12 @@ int main(int argc, char **argv)
         if (!strcmp(argv[i], "-s") && i + 1 < argc) scale = atoi(argv[++i]);
         else if (!strcmp(argv[i], "-f")) fullscreen = true;
         else if (!strcmp(argv[i], "-m")) mute = true;
+        else if (!strcmp(argv[i], "-o") && i + 1 < argc) {
+            int pct = atoi(argv[++i]);
+            if (pct < 0) pct = 0;
+            if (pct > 1000) pct = 1000;
+            nes_overclock_cycles = 29781 * pct / 100;
+        }
         else if (argv[i][0] != '-') rom = argv[i];
         else { usage(argv[0]); return 1; }
     }

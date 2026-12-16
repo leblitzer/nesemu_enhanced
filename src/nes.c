@@ -65,10 +65,26 @@ void nes_reset(void)
     cpu_reset();
 }
 
+/* Overclock : cycles CPU supplémentaires par image, exécutés PPU/APU figés,
+ * juste avant le VBlank (ligne 240). Le jeu dispose de plus de temps pour sa
+ * logique (beaucoup de sprites = beaucoup de code 6502) sans que la vidéo, le
+ * son ou le timing des raster-effects ne changent. 0 = comportement exact. */
+int nes_overclock_cycles = 0;
+
 void nes_frame(void)
 {
     ppu.frame_done = false;
-    while (!ppu.frame_done) cpu_step();
+    while (!ppu.frame_done) {
+        cpu_step();
+        if (ppu_post_render && nes_overclock_cycles > 0) {
+            ppu_post_render = false;
+            cpu_extra = true;
+            uint64_t end = cpu.cycles + nes_overclock_cycles;
+            while (cpu.cycles < end) cpu_step();
+            cpu_extra = false;
+        }
+    }
+    ppu_post_render = false;
 }
 
 /* Sauvegarde d'état : en-tête (magie + CRC de la ROM) puis les structures */
