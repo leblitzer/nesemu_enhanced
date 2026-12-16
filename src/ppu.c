@@ -207,10 +207,13 @@ static void evaluate_sprites(void)
     for (int i = 0; i < 64; i++) {
         int row = ppu.scanline - ppu.oam[i * 4];
         if (row < 0 || row >= h) continue;
-        if (ppu.sec_count == 8) {
-            ppu.status |= 0x20;
-            break;
-        }
+        // ybo 16/12/2026
+        // if (ppu.sec_count == 8) {
+        //     ppu.status |= 0x20;
+        //     break;
+        // }
+        if (ppu.sec_count >= 64) // ybo 16/12/2026
+            break; // ybo 16/12/2026
         memcpy(&ppu.sec[ppu.sec_count * 4], &ppu.oam[i * 4], 4);
         if (i == 0) ppu.sec_zero = true;
         ppu.sec_count++;
@@ -320,16 +323,27 @@ void ppu_tick(void)
             vram_read(0x2000 | (ppu.v & 0x0FFF));
         }
         if (d == 256) inc_y();
+        // if (d == 257) {
+        //     ppu.v = (ppu.v & ~0x041F) | (ppu.t & 0x041F);
+        //     evaluate_sprites();
+        //     ppu.spr_count = 0;
+        // }
+        // ybo 16/12/2026        
         if (d == 257) {
             ppu.v = (ppu.v & ~0x041F) | (ppu.t & 0x041F);
             evaluate_sprites();
             ppu.spr_count = 0;
+            for (int i = 0; i < ppu.sec_count; i++) {
+                fetch_sprite(i);
+            }
+            ppu.spr_count = ppu.sec_count;
         }
-        if (d >= 261 && d <= 317 && (d - 261) % 8 == 0) {
-            int i = (d - 261) / 8;
-            fetch_sprite(i);
-            if (i == 7) ppu.spr_count = ppu.sec_count;
-        }
+        // fin ybo 16/12/2026
+        // if (d >= 261 && d <= 317 && (d - 261) % 8 == 0) {
+        //     int i = (d - 261) / 8;
+        //     fetch_sprite(i);
+        //     if (i == 7) ppu.spr_count = ppu.sec_count;
+        // }
         if (pre && d >= 280 && d <= 304)
             ppu.v = (ppu.v & ~0x7BE0) | (ppu.t & 0x7BE0);
         /* image impaire : un point de moins */

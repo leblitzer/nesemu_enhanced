@@ -26,12 +26,12 @@ gitpush:
 	git push
 
 run1:
-	./nesemu "rom/Legend of Zelda, The/Legend of Zelda, The (USA) (Rev 1).nes"
+	./nesemu "../rom/Legend of Zelda, The/Legend of Zelda, The (USA) (Rev 1).nes"
 
 run2:
-	./nesemu "rom/Legend of Zelda, The/Zelda_NES_Sword_Beam_No_Heart_Requirement.nes"
+	./nesemu "../rom/Legend of Zelda, The/Zelda_NES_Sword_Beam_No_Heart_Requirement.nes"
 
 run3:
-	./nesemu "rom/Zelda-enhanced-4-epees-4-boomerangs-collecte.nes"
+	./nesemu "../rom/Zelda-enhanced-4-epees-4-boomerangs-collecte.nes" -s 1
 
 .PHONY: all clean

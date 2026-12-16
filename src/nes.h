@@ -36,9 +36,9 @@ typedef struct {
     bool odd, frame_done, nmi_suppress;
     uint8_t nt_byte, at_byte, pat_lo, pat_hi;
     uint16_t bg_lo, bg_hi, at_lo, at_hi;
-    Sprite spr[8];
+    Sprite spr[8*8]; // ybo 16/12/2026
     int spr_count;
-    uint8_t sec[32];
+    uint8_t sec[32*8]; // ybo 16/12/2026
     int sec_count;
     bool sec_zero;
 } PPU;
