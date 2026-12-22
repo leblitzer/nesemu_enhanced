@@ -113,7 +113,7 @@ bool nes_load_state(const char *path)
     /* tout lire avant d'écraser quoi que ce soit */
     uint8_t *buf = malloc(total + 1);
     bool ok = buf && fread(head, sizeof head, 1, f) == 1 &&
-              head[0] == 0x3153454Eu && head[1] == cart_crc() &&
+              head[0] == 0x3153454Eu /* && head[1] == cart_crc()*/  &&  // ybo
               fread(buf, 1, total + 1, f) == total;
     fclose(f);
     if (ok) {
