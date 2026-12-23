@@ -37,4 +37,8 @@ run3:
 run4:
 	./nesemu "../rom/Zelda-enhanced-4-epees-4-boomerangs-4-bombes-rouges.nes" -s 1 -o 1000
 
+run5:
+	./nesemu "/home/ybouroga/projet_perso/nes/loz_asm/bin/Z.nes" -s 1 -o 1000
+
+
 .PHONY: all clean
